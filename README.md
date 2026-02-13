@@ -30,5 +30,6 @@ CLOUD_SDK_SK=TU_SECRET_KEY_AQUI
 Una vez configurado todo, inicia el servidor con:
 
 python app.py
+
 Cuando el servidor esté corriendo, abre tu navegador en:
 http://127.0.0.1:5000
