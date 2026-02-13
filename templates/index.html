@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Huawei Cloud</title>
+    <style>
+        /* Estilos Generales */
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: #f4f7f9; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); overflow: hidden; }
+        
+        /* Cabecera */
+        .header { background: white; padding: 25px 30px; border-bottom: 3px solid #e41e2d; display: flex; justify-content: space-between; align-items: center; }
+        .title-group h1 { margin: 0; font-size: 24px; color: #2c3e50; }
+        .account-badge { background: #fff0f0; color: #d63031; padding: 5px 10px; border-radius: 6px; font-size: 0.9em; margin-top: 8px; display: inline-block; font-weight: 600; border: 1px solid #fab1a0; }
+
+        /* Formulario de Fecha */
+        .date-form { display: flex; gap: 10px; }
+        input[type="month"] { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit; }
+        button { background: #e41e2d; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+        button:hover { background: #c23616; }
+
+        /* Tarjeta de Total */
+        .total-section { padding: 30px; text-align: center; background: linear-gradient(135deg, #2d3436 0%, #636e72 100%); color: white; }
+        .total-label { text-transform: uppercase; letter-spacing: 1px; font-size: 0.85em; opacity: 0.8; }
+        .total-amount { font-size: 3.5em; font-weight: 700; margin: 10px 0; }
+        .currency { font-size: 0.5em; vertical-align: super; opacity: 0.7; }
+
+        /* Tabla */
+        .table-container { padding: 0 20px 20px 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { text-align: left; padding: 15px; color: #636e72; font-size: 0.85em; text-transform: uppercase; border-bottom: 2px solid #eee; }
+        td { padding: 15px; border-bottom: 1px solid #f1f2f6; vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f8faff; }
+
+        /* Detalles de la Tabla */
+        .service-name { font-weight: 600; color: #2d3436; font-size: 1.05em; }
+        .resource-detail { font-size: 0.85em; color: #636e72; margin-top: 4px; }
+        .badge { font-size: 0.75em; padding: 4px 8px; border-radius: 4px; background: #dfe6e9; color: #636e72; font-weight: 600; }
+        .badge-usage { background: #e0f7fa; color: #006064; } /* Azulito para pago por uso */
+        .badge-monthly { background: #f3e5f5; color: #4a148c; } /* Morado para mensual */
+        
+        .cost { text-align: right; font-family: 'Consolas', monospace; font-weight: 700; color: #2d3436; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="title-group">
+                <h1>Resumen de Facturación</h1>
+                <div class="account-badge">
+                    👤 Cuenta: {{ account_name }}
+                </div>
+            </div>
+            
+            <form action="/" method="get" class="date-form">
+                <input type="month" name="mes" value="{{ cycle }}" onchange="this.form.submit()">
+                <button type="submit">Actualizar</button>
+            </form>
+        </div>
+
+        <div class="total-section">
+            <div class="total-label">Monto Total del Ciclo</div>
+            <div class="total-amount">
+                <span class="currency">{{ currency }}</span>
+                {{ "%.2f"|format(total) }}
+            </div>
+            <div style="font-size: 0.9em; opacity: 0.8;">Ciclo: {{ cycle }}</div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Servicio</th>
+                        <th>Detalle del Recurso</th>
+                        <th>Tipo de Cobro</th>
+                        <th style="text-align: right;">Costo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>
+                            <div class="service-name">{{ item.service_type_name }}</div>
+                        </td>
+                        
+                        <td>
+                            <div class="service-name" style="font-size: 0.9em; font-weight: normal;">{{ item.resource_type_name }}</div>
+                            <div class="resource-detail">ID: {{ item.resource_type_code }}</div>
+                        </td>
+
+                        <td>
+                            {% if item.charging_mode == 3 %}
+                                <span class="badge badge-usage">Pago por uso</span>
+                            {% else %}
+                                <span class="badge badge-monthly">Mensual / Anual</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="cost">
+                            $ {{ "%.2f"|format(item.consume_amount) }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
