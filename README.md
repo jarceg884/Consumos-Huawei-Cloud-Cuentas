@@ -18,17 +18,17 @@ Sigue estos pasos en tu terminal para preparar el entorno:
 ### 1. Preparar el entorno virtual, instala las liberías necesarias
 
 pip install Flask python-dotenv huaweicloudsdkcore huaweicloudsdkbssintl
-3. Configurar credenciales (.env)
+
+### 2. Configurar credenciales (.env)
 Crea un archivo llamado .env en la raíz del proyecto y agrega tus llaves de acceso:
 
-Fragmento de código
+### 3. Fragmento de código
 CLOUD_SDK_AK=TU_ACCESS_KEY_AQUI
 CLOUD_SDK_SK=TU_SECRET_KEY_AQUI
 
-🚀 Ejecución del Proyecto
+### 🚀 Ejecución del Proyecto
 Una vez configurado todo, inicia el servidor con:
 
-Bash
 python app.py
 Cuando el servidor esté corriendo, abre tu navegador en:
 http://127.0.0.1:5000
